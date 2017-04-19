@@ -7,7 +7,7 @@ Objective - Create a lookup server with in-memory caching for a REST API using l
 This example demonstrates the use of loopback for creating REST services. It also demonstrates the basic usage of [loopback-connector-rest](https://github.com/strongloop/loopback-connector-rest). 
 
 The example has two servers
-## api-server
+# api-server
 This is a REST service that doles out a product catalog. Using loopback to create a REST application for the products is quite simple, the following are the commands that were used in getting this setup. 
 1. ### `lb app api-server`
 Creates api-server application with the requisite node-js code. A series of questions regarding config are requested - for the type of application we use the hello-world which will generate the requisite REST and Datasource related code.
@@ -21,7 +21,7 @@ Creates the model objects, a simple product object would look like below
 We can run the server at this stage with `node .` command in the api-server folder. Accessing `http://localhost:3000/explorer/#/product` gives us the explorer that we can use to work with the REST endpoint generated for the model. 
 ![product REST endpoint](https://github.com/spkash-co-in/loopback-lookup-server/blob/master/productsREST.png)
 
-## api-gateway
+# api-gateway
 This is a look-up service that demonstrates the usage of [loopback-connector-rest](https://github.com/strongloop/loopback-connector-rest). It exposes a single GET endpoint to the external user for looking up a product by id. On the back-end it connects to the `api-service` using the rest-connector loopback provides.  
 
 1. ## `lb app api-gateway`
