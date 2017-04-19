@@ -8,6 +8,7 @@ This example demonstrates the use of loopback for creating REST services. It als
 The example has two servers
 1. # api-server 
 This will be our core product catalog exposed as REST service
+
 2. # api-gateway 
 This will act as a gateway to our products service only exposing a look-up function, we adorn it with in-memory caching that can very well be extended to REDIS or memcache based caching mechanisms.
  
