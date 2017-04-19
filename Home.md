@@ -1,6 +1,6 @@
 # loopback-lookup-server
 
-Objective - Create a lookup server with in-memory caching for a REST API using [loopback](https://loopback.io/)
+Objective - Create a lookup gateway with in-memory caching for a REST API service using [loopback](https://loopback.io/)
 
 # Overview
 This example demonstrates the use of loopback for creating REST services. It also demonstrates the basic usage of [loopback-connector-rest](https://github.com/strongloop/loopback-connector-rest).
