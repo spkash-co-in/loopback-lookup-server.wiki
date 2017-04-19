@@ -22,16 +22,23 @@ We can run the server at this stage with `node .` command in the api-server fold
 This is a look-up service that demonstrates the usage of [loopback-connector-rest](https://github.com/strongloop/loopback-connector-rest). It exposes a single GET endpoint to the external user for looking up a product by id. On the back-end it connects to the `api-service` using the rest-connector loopback provides.  
 
 1. ## `lb app api-gateway`
-This time we will create an api-server that will connect to our products service. The config options will look as shown below
+This time we will create an api-server that will connect to our products service. The config options will look as shown below. One point to note is that the generated code here will also be using port 3000, but we change this to 3020 in config.json as our products service already runs on port 3000.
 2. ## `lb datasource`
 The next step is to create a datasource that will hook on to our products service. The config options should look as shown below
-3. Exposing our datasource
+3. ## Exposing our datasource
 The datasource we created needs to be updated to expose the GET method of our products service. This is done by updating the `operations` section of the datasource. There are two points to note 
-* template
+* ### template
 This section details the outbound REST connection that will be made from this service. We provide it with the GET as method and the url we will be using
-* functions
+* ### functions
 This section details the internal nodejs handle that will can be used to operate the REST endpoint exposed in the template section. In this example we are exposing `getProducts` method which takes in a `productId` which is passed a part of the url path as defined in the template section. 
+4. ProductWrapper
+We now create the model that exposes a remote method on this api-gateway. While generating this model we use the config options to mention that it is not connected to any datasource and will use the generic Model type provided by loopback. This will help create a non-persistent model object that work well for our look-up purpose. Again there are two points to note
+* ### lookup 
+We create our lookup function which essentially calls the productService.getProducts datasource method we defined in last section. A simple in-memory cache map serves our purpose of caching a first-time lookup on a productId.  
+* ### remoteMethod
+Now we create the remote method that hooks with our lookup function that we want expose on the gateway
  
+
 # Run Instructions
 1. Download the code in a folder
 2. Open a terminal
