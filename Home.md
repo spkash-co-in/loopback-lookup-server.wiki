@@ -18,8 +18,20 @@ Creates the model objects, a simple product object would look like below
 3. ### REST endpoint generated
 We can run the server at this stage with `node .` command in the api-server folder. Accessing `http://localhost:3000/explorer/#/product` gives us the explorer that we can use to work with the REST endpoint generated for the model. 
 
- 
+## api-gateway
+This is a look-up service that demonstrates the usage of [loopback-connector-rest](https://github.com/strongloop/loopback-connector-rest). It exposes a single GET endpoint to the external user for looking up a product by id. On the back-end it connects to the `api-service` using the rest-connector loopback provides.  
 
+1. ## `lb app api-gateway`
+This time we will create an api-server that will connect to our products service. The config options will look as shown below
+2. ## `lb datasource`
+The next step is to create a datasource that will hook on to our products service. The config options should look as shown below
+3. Exposing our datasource
+The datasource we created needs to be updated to expose the GET method of our products service. This is done by updating the `operations` section of the datasource. There are two points to note 
+* template
+This section details the outbound REST connection that will be made from this service. We provide it with the GET as method and the url we will be using
+* functions
+This section details the internal nodejs handle that will can be used to operate the REST endpoint exposed in the template section. In this example we are exposing `getProducts` method which takes in a `productId` which is passed a part of the url path as defined in the template section. 
+ 
 # Run Instructions
 1. Download the code in a folder
 2. Open a terminal
